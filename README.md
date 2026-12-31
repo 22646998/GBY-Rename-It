@@ -2,7 +2,7 @@
 
 先看新旧名称，再一次改好整组图层。
 
-**[下载 GBY-Rename It v0.1.4（ZIP）](https://github.com/22646998/GBY-Rename-It/raw/refs/heads/main/GBY-Rename-It-0.1.4.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Rename It v0.1.4（ZIP）](https://github.com/22646998/GBY-Rename-It/releases/download/v0.1.4/GBY-Rename-It-0.1.4.zip)**　·　适用于 macOS 上的 Sketch
 
 ![GBY-Rename It v0.1.4 的批量重命名面板与示例](preview.png)
 
