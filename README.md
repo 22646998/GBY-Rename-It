@@ -2,9 +2,9 @@
 
 先看新旧名称，再一次改好整组图层。
 
-**[下载 GBY-Rename It v0.1.5（ZIP）](https://github.com/22646998/GBY-Rename-It/releases/download/v0.1.5/GBY-Rename-It-0.1.5.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Rename It v0.1.6（ZIP）](https://github.com/22646998/GBY-Rename-It/releases/download/v0.1.6/GBY-Rename-It-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
 
-![GBY-Rename It v0.1.5 · 批量重命名面板与示例](preview.png)
+![GBY-Rename It v0.1.6 · 批量重命名面板与示例](preview.png)
 
 **支持二次编辑。** 改名后仍可手动编辑图层名称，也可以重新选中图层，再次套用命名规则或进行查找替换。
 
@@ -14,9 +14,11 @@
 2. 双击 `GBY-Rename It.sketchplugin`，在 Sketch 中确认安装。
 3. 打开 Sketch 的「插件」菜单，选择「GBY-Rename It」中的「批量重命名侧栏」。
 
+选择「插件 → GBY-Rename It → 关闭面板」可关闭这个插件的面板。双箭头可收起面板，其他插件和设计稿保持打开。
+
 ## 版本更新
 
-从 v0.1.5 起，Sketch 会根据[版本信息](appcast.json)检查更新，并在有新版时提示安装。使用早期版本的用户，请先手动安装一次本页的 ZIP。
+从 v0.1.6 起，Sketch 会根据[版本信息](appcast.json)检查更新，并在有新版时提示安装。使用早期版本的用户，请先手动安装一次本页的 ZIP。
 
 ## 使用
 
@@ -36,6 +38,6 @@
 python3 build.py
 ```
 
-生成的安装包位于 `dist/GBY-Rename-It-0.1.5.zip`。
+生成的安装包位于 `dist/GBY-Rename-It-0.1.6.zip`。
 
 构建时还会生成 dist/appcast.json。发布新版时，先将 ZIP 上传到对应的 GitHub Release，再用构建生成的 JSON 更新仓库根目录的 appcast.json。如果在自己的仓库发布，请同时修改 manifest.json 中的 homepage 和 appcast 地址。

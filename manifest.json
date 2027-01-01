@@ -1,6 +1,6 @@
 {
   "name": "GBY-Rename It",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "identifier": "local.gby.sketch.rename",
   "description": "批量命名图层与画框，预览编号、排序和查找替换结果。",
   "author": "GBY",
@@ -23,6 +23,12 @@
       "identifier": "rename.find",
       "handler": "onFind",
       "script": "main.js"
+    },
+    {
+      "name": "关闭面板",
+      "identifier": "rename.close",
+      "script": "main.js",
+      "handler": "onClose"
     }
   ],
   "menu": {
@@ -30,7 +36,9 @@
     "items": [
       "rename.open",
       "rename.frames",
-      "rename.find"
+      "rename.find",
+      "-",
+      "rename.close"
     ]
   },
   "appcast": "https://raw.githubusercontent.com/22646998/GBY-Rename-It/main/appcast.json",
