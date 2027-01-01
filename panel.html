@@ -1,121 +1,156 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>GBY-Rename It</title><style>
-:root{color-scheme:light dark;--bg:#fff;--txt:#202532;--well:#f6f7fa;--soft:#eef1f6;--ink:#485269;--accent:#2866ed;--accentInk:#2159cf;--tint:#e9f0ff;--hi:#fff;--warn:#bd5223;--success:#0d8369}
-@media(prefers-color-scheme:dark){:root{--txt:#f4f5fa;--well:#1b1e24;--soft:#363941;--ink:#ccd0db;--accent:#3776ef;--accentInk:#90b5ff;--tint:#263d60;--hi:#454954;--warn:#ffb58a;--success:#45c59b}}
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
-body{font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--txt);background:var(--bg)}
-button,input,select{font:inherit;color:inherit;border:none;background:none;padding:0;margin:0;min-width:0}
-button{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px;font-weight:500}
-button:hover{background:var(--soft)}
-button:disabled{opacity:.48;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5188fb;outline-offset:-1px}
-input{-webkit-user-select:text;user-select:text;accent-color:var(--accent)}
-:root{--line:#e6e8ef;--sub:#757b89;--brand:#514fe4;--light:#f6f7fa;--muted:#525967}
-@media(prefers-color-scheme:dark){:root{--bg:#232429;--line:#373940;--sub:#a2a6b1;--brand:#6666ef;--light:#202126;--muted:#c9ccd3}}
+:root{
+ color-scheme:light dark;
+ --bg:#fff;--txt:#222;--sub:#747474;--muted:#525252;--line:#ededed;
+ --soft:#f2f2f2;--hover:#eaeaea;--on:#fff;--btn:#535eff;--well:#fafafa;
+ --accent:#454fdf;--tint:#edeeff;--ring:#535eff;--warn:#b64a20;--success:#128061;
+ --gutter:16px;--field:25px;--radius:8px;
+ --digits:11px/1.25 ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --bg:#232429;--txt:#f3f3f3;--sub:#aaa;--muted:#d1d1d3;--line:#373940;
+  --soft:#35363b;--hover:#424349;--on:#55565c;--well:#1d1e22;
+  --accent:#b9beff;--tint:#393d68;--ring:#949cff;--warn:#ffb38e;--success:#76dbbd;
+ }
+}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-html,body{height:100%;width:100%;padding:0;margin:0;overflow:hidden}
-body{font-size:12px;-webkit-font-smoothing:antialiased}
-button{transition:background-color .1s,color .1s}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;outline:0;border:0;padding:0;margin:0;background:none;min-width:0}
+button,input[type=range],input[type=color],input[type=checkbox],select{cursor:pointer}
+button{display:flex;align-items:center;justify-content:center;border-radius:var(--radius);transition:background-color .1s;white-space:nowrap}
 button svg{flex:none}
-#dock{height:100%;width:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
-#header{flex:none;display:flex;align-items:center;padding:1px 7px 0 11px;gap:1px;height:43px}
-#header strong{display:flex;align-items:center;gap:8px;letter-spacing:-.15px;font-weight:670;font-size:13px;margin-right:auto;white-space:nowrap}
-#header img{height:21px;width:21px;display:block}
-#header button{width:25px;height:27px;flex:none;color:var(--muted)}
-#header button:hover,#header button[aria-expanded=true]{background:var(--soft)}
-#menu{position:absolute;top:37px;right:9px;min-width:145px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 22px #12183324;z-index:6;border-radius:10px;padding:4px}
-#menu button{justify-content:flex-start;height:31px;width:100%;text-align:left;padding:0 9px;font-size:12px}
-#quit{margin-top:3px;border-top:1px solid var(--line);border-radius:0 0 6px 6px}
-#workspace{min-height:0;overflow:auto;flex:1;padding:0 11px 14px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8883 transparent}
-#footer{position:relative;flex:none;background:var(--light);border-top:1px solid var(--line);padding:11px 12px 13px}
-#apply{font-size:12.5px;height:36px;border-radius:8px}
-#apply:disabled{opacity:.62}
-#note{font-size:10.5px;line-height:15px;min-height:30px;height:auto;align-items:center;margin-bottom:8px}
-#restore{display:flex;width:44px;height:44px;gap:0;padding:0 4px 0 1px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:11px 0 0 11px}
-#restore img{display:block;width:23px;height:23px}
-#restore:hover{background:var(--well);color:var(--brand)}
-#restore:hover img{transform:translateX(-1px)}
-body.folded{background:transparent}
+button:where(:hover:enabled){background-color:var(--hover)}
+button:active:enabled{opacity:.72}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:1.5px solid var(--ring);outline-offset:-1.5px}
+input,textarea{user-select:text;-webkit-user-select:text;accent-color:var(--btn)}
+input::placeholder,textarea::placeholder{color:var(--sub)}
+input[type=number]{font:var(--digits);appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{display:none;-webkit-appearance:none}
+input[type=range]{min-width:0;width:100%;height:18px}
+h2,strong{font-weight:600}
+h2{font-size:11.5px;margin:0}
+.row,.line{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:6px}
+#workspace,#daily,#rows,#list{scrollbar-width:thin;scrollbar-color:#8884 transparent}
 
-#header strong{font-size:12.5px;gap:7px}
-#workspace{display:flex;flex-direction:column;gap:0;padding-bottom:8px}
+/* Sketch inspector */
+#dock{height:100%;width:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+#header{height:34px;display:flex;align-items:center;flex:none;gap:2px;padding:0 calc(var(--gutter) - 5px) 0 var(--gutter)}
+#header strong{margin-right:auto;white-space:nowrap}
+#header button{width:24px;height:24px;color:var(--sub);border-radius:7px}
+#header button:hover,#header button[aria-expanded=true]{background:var(--soft);color:var(--txt)}
+#header svg{width:15px;height:15px}
+#fold svg{width:14px;height:14px}
+#menu{position:absolute;top:30px;right:10px;z-index:11;min-width:150px;max-height:calc(100% - 42px);overflow:auto;padding:4px;border-radius:12px;box-shadow:0 6px 22px #0002,0 1px 4px #0001;border:1px solid var(--line);background:var(--bg)}
+#menu button{justify-content:flex-start;height:27px;width:100%;padding:0 9px;border-radius:6px}
+#menu button:hover:enabled{background:var(--tint);color:var(--accent)}
+#quit{color:var(--muted);margin-top:7px;position:relative}
+#quit:before{content:"";position:absolute;left:4px;right:4px;top:-4px;height:1px;background:var(--line)}
+#workspace{min-height:0;overflow:auto;flex:1;padding:2px var(--gutter) 14px;overscroll-behavior:contain}
+#footer{flex:none;position:relative;background:var(--bg);border-top:1px solid var(--line);padding:9px var(--gutter) 14px}
+#actions{display:flex;gap:6px}
+#actions button,#apply{height:28px;gap:4px;background:var(--soft);font-weight:500;flex:1}
+#actions button:hover:enabled{background:var(--hover)}
+#apply{width:100%;flex:none}
+#actions button.primary,#footer #apply{color:#fff;background:var(--btn);font-weight:550}
+#actions button.primary:hover:enabled,#footer #apply:hover:enabled{background:#424ee8}
+#note{color:var(--sub);font-size:10.5px;line-height:15px;overflow-wrap:anywhere;margin-bottom:8px}
+#note:empty{display:none}
+#note.warn{color:var(--warn)}
+#note:is(.ok,.success,.done){color:var(--success)}
+#restore{width:44px;height:44px;padding:0 4px 0 1px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:11px 0 0 11px}
+#restore img{width:23px;height:23px}
+#restore:hover{color:var(--accent);background:var(--hover)}
+body.folded{background:transparent}
+@media(max-height:660px){
+ #header{height:30px}
+ #footer{padding-block:7px 9px}
+ #note{margin-bottom:6px}
+}
+@media(min-width:620px){:root{--gutter:22px}}
+
+/* Property controls */
+.field,select,textarea,.number,.stepper{height:var(--field);border-radius:var(--radius);background:var(--soft);min-width:0}
+.field,select{padding:0 7px;text-overflow:ellipsis;font-size:11px}
+select{appearance:none;-webkit-appearance:none;padding-right:21px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M2.5 5 5 2.5 7.5 5M2.5 9 5 11.5 7.5 9' fill='none' stroke='%23888888' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
+select:hover{background-color:var(--hover)}
+.number:focus-within,.stepper:focus-within,.field:focus-within,textarea:focus,select:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--ring);background-color:var(--bg)}
+.number input:focus,.stepper input:focus,.field input:focus{outline:0}
+.block{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}
+
+.segment{display:flex;height:var(--field);background:var(--soft);border-radius:var(--radius);padding:2px;gap:1px;min-width:0}
+.segment button{height:100%;flex:1;border-radius:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.segment button[aria-pressed=true]{background:var(--on);color:var(--txt);box-shadow:0 1px 3px #0002,0 0 0 .5px #00000008;font-weight:550}
+
+/* Rules and live preview */
+#workspace{display:flex;flex-direction:column;padding-bottom:8px}
 #workspace>*{flex:none}
-#tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:3px;border-radius:9px}
-#tabs button{height:26px;color:var(--muted);font-weight:550;font-size:11.5px}
-#tabs button[aria-pressed=true]{background:var(--hi);box-shadow:0 1px 4px #112daa14,0 1px 2px #0001;color:var(--txt)}
-.line{display:flex;align-items:center;justify-content:space-between;gap:5px}
-strong,label,.caption{font-weight:580}
-#scopeLine{margin:12px 0;border-bottom:1px solid var(--line);padding:0 0 12px}
-select,input[type=number],input[type=text]{border-radius:7px;font-size:11.5px;font-weight:400;border:1px solid var(--line);height:29px;width:100%;background:var(--bg);padding:0 7px}
-input::placeholder{color:var(--sub)}
-select{cursor:pointer;color:var(--txt)}
+#tabs{height:26px}
+#scopeLine{margin:12px 0 9px;border-bottom:1px solid var(--line);padding-bottom:12px}
 #scope{width:65%}
-#recent,#refresh{width:24px;height:24px;color:var(--muted)}
-#recent:hover,#refresh:hover{background:var(--soft)}
-#editor input[type=text]{margin-top:5px;font-size:12px;height:32px}
-#keywords{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 10px;gap:5px}
-#keywords button{font-size:10.5px;min-width:0;height:25px;color:var(--ink);background:var(--well);border:1px solid var(--line)}
-#keywords button:hover,#keywords button:focus-visible{background:var(--tint);color:var(--accentInk);border-color:var(--accent)}
-#keywords button[aria-pressed=true]{color:var(--accentInk);background:var(--tint);border-color:var(--accent);font-weight:600}
-#keywords button:not([aria-pressed=true]):hover{color:var(--txt);background:var(--soft);border-color:var(--line)}
-#keywords button[aria-pressed=true]:hover{box-shadow:inset 0 0 0 .5px var(--accent)}
-#startLine{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-#startLine label{font-size:11px;font-weight:430;color:var(--muted)}
-#startLine label>*{display:block;margin-top:4px;color:var(--txt);font-variant-numeric:tabular-nums}
-#arrange{margin:10px 0 0}#arrange label{font-size:11px;color:var(--muted);font-weight:450}
+#recent,#refresh{width:24px;height:24px;color:var(--sub)}
+#ruleLabel{font-weight:600}
+#editor input[type=text]{margin-top:5px;width:100%;font-size:11.5px;height:27px}
+#keywords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 11px;gap:5px}
+#keywords button{font-size:10.5px;height:24px;color:var(--muted);background:var(--soft)}
+#keywords button:hover{background:var(--hover)}
+#keywords button[aria-pressed=true]{color:var(--accent);background:var(--tint);font-weight:550}
+#startLine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#startLine label,#arrange label{font-size:11px;color:var(--muted)}
+#startLine label>*{display:block;margin-top:4px;width:100%;color:var(--txt);font-variant-numeric:tabular-nums}
+#arrange{margin-top:10px}
 #sort{width:74%}
 #findBlock label[for=value]{display:block;margin-top:11px}
 #checks{margin:12px 0 4px;gap:8px;justify-content:flex-start;flex-wrap:wrap}
-#checks label{display:flex;gap:4px;align-items:center;font-size:11px;font-weight:450}
+#checks label{display:flex;gap:4px;align-items:center;font-size:11px}
 #previewHeader{border-top:1px solid var(--line);padding-top:9px;margin-top:14px;justify-content:flex-start}
 #count{color:var(--sub);font-size:10.5px;flex:1;white-space:nowrap}
-#list{flex:1;min-height:112px;overflow:auto;scrollbar-width:thin;scrollbar-color:#9599a333 transparent}
-.change{position:relative;display:grid;gap:2px;padding:8px 3px 8px 25px;border-bottom:1px solid var(--line)}
+#list{flex:1;min-height:112px;overflow:auto}
+.change{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 3px 8px 25px;border-bottom:1px solid var(--line)}
 .change .idx{position:absolute;top:9px;left:0;color:var(--sub);font-size:10px;font-variant-numeric:tabular-nums}
 .change span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
-.change strong{display:flex;align-items:baseline;gap:4px;color:var(--accentInk);font-size:11.5px;overflow-wrap:anywhere;word-break:break-word;font-weight:530}
+.change strong{display:flex;align-items:baseline;gap:4px;color:var(--accent);overflow-wrap:anywhere;word-break:break-word;font-weight:500}
 .change strong:before{content:'↳';font-size:11px;flex:none}
-.change{grid-template-columns:minmax(0,1fr)}
-.empty{min-height:112px;display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--sub);font-size:11px;text-align:center;padding:14px}
+.empty{min-height:96px;display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--sub);font-size:11px;text-align:center;padding:14px}
 .empty svg{opacity:.65}
-#moreRows{height:29px;width:100%;margin:6px 0;font-size:11px;color:var(--accentInk)}
-#note{display:flex;color:var(--sub);min-height:25px;font-size:10.5px;line-height:15px}
-#note.warn{color:var(--warn)}#note.ok{color:var(--success)}
-#apply{width:100%;height:33px;white-space:nowrap;background:var(--accent);color:white;border-radius:8px;font-weight:580}
-#apply:not(:disabled):hover{filter:brightness(.95)}
-#history{position:absolute;top:116px;left:11px;right:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 20px #0002;padding:6px;z-index:6;max-height:calc(100% - 135px);overflow:auto}
-#history button{padding:7px 6px;display:block;text-align:left;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+#moreRows{height:27px;width:100%;margin:6px 0;font-size:11px;color:var(--accent)}
+#history{position:absolute;top:116px;left:var(--gutter);right:var(--gutter);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #0002;padding:4px;z-index:6;max-height:calc(100% - 135px);overflow:auto}
+#history button{padding:6px 8px;display:block;text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis}
+#history button:hover{background:var(--tint);color:var(--accent)}
 #history button small{color:var(--sub);margin-right:7px}
 #history p{color:var(--sub);text-align:center}
 #history .clear{margin-top:5px;border-top:1px solid var(--line);color:var(--warn)}
-#menu{min-width:155px}
-@media(max-height:705px){#scopeLine{padding:0 0 8px;margin:8px 0}#keywords{gap:4px;margin:6px 0}#keywords button{height:21px}#previewHeader{margin-top:8px;padding-top:6px}#list{min-height:96px}#startLine label>*{height:26px}#arrange{margin-top:6px}#note{min-height:16px}}
-@media(max-width:229px){#header strong{font-size:11.5px}#header button{width:21px}#keywords{gap:3px}#keywords button{font-size:10px}#sort{font-size:10.5px}}
+@media(max-height:705px){#scopeLine{padding-bottom:8px;margin:8px 0}#keywords{gap:4px;margin:6px 0}#keywords button{height:22px}#previewHeader{margin-top:8px;padding-top:6px}#list{min-height:96px}#arrange{margin-top:6px}}
+@media(min-width:520px){#keywords{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style></head><body>
 <button id="restore" hidden aria-label="展开 GBY-Rename It" title="展开 GBY-Rename It"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 3 5.5 8l5 5"/></svg><img src="icon.png" alt=""></button>
 <main id="dock">
 <header id="header">
- <strong><img src="icon.png" alt="">GBY-Rename It</strong>
+ <strong title="GBY-Rename It">重命名图层</strong>
  <button id="more" aria-label="更多操作" title="更多操作" aria-controls="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="2.8" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="13.2" cy="8" r="1.25"/></svg></button>
  <button id="fold" aria-label="收起 GBY-Rename It" title="收起 GBY-Rename It" aria-controls="dock"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3.3 2.8 5.1 5.2-5.1 5.2M8 2.8l5.2 5.2L8 13.2"/></svg></button>
 </header>
 <div id="menu" hidden><button id="reset">恢复默认规则</button><button id="quit">关闭 GBY-Rename It</button></div>
 <section id="workspace">
 
-<nav id="tabs"><button data-mode="name">批量命名</button><button data-mode="find">查找替换</button></nav>
+<nav id="tabs" class="segment"><button data-mode="name">批量命名</button><button data-mode="find">查找替换</button></nav>
 <div class="line" id="scopeLine"><label for="scope">操作范围</label><select id="scope"><option value="selected">选中图层</option><option value="frames">选区所在画框</option><option value="pageFrames">本页顶层画框</option><option value="page">当前页全部图层</option></select></div>
 <section id="editor">
 <div class="line"><label id="ruleLabel" for="pattern">名称规则</label><button id="recent" title="最近使用" aria-label="最近使用"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v4h4M2.6 8A7.4 7.4 0 1 1 4 14M10 6v4h3"/></svg></button></div>
 <div id="nameBlock">
-<input id="pattern" type="text" maxlength="512" placeholder="例如 图标-%N" spellcheck="false" autocomplete="off">
+<input class="field" id="pattern" type="text" maxlength="512" placeholder="例如 图标-%N" spellcheck="false" autocomplete="off">
 <div id="keywords"></div>
-<div id="startLine"><label>起始编号<input id="start" type="number" step="1" min="0" max="99999999"></label><label>编号格式<select id="pad"><option value="1">1, 2, 3</option><option value="2">01, 02, 03</option><option value="3">001, 002, 003</option><option value="4">0001, 0002</option><option value="5">00001</option><option value="6">000001</option><option value="7">0000001</option><option value="8">00000001</option></select></label></div>
+<div id="startLine"><label>起始编号<input class="field" id="start" type="number" step="1" min="0" max="99999999"></label><label>编号格式<select id="pad"><option value="1">1, 2, 3</option><option value="2">01, 02, 03</option><option value="3">001, 002, 003</option><option value="4">0001, 0002</option><option value="5">00001</option><option value="6">000001</option><option value="7">0000001</option><option value="8">00000001</option></select></label></div>
 <div class="line" id="arrange"><label for="sort">排列顺序</label><select id="sort"><option value="list">图层列表从上到下</option><option value="x">从左到右，再从上到下</option><option value="y">从上到下，再从左到右</option></select></div>
 </div>
 <div id="findBlock" hidden>
-<input id="query" type="text" maxlength="512" placeholder="输入名称中的文字" spellcheck="false" autocomplete="off">
-<label for="value">替换为</label><input id="value" type="text" maxlength="512" placeholder="留空则删除匹配文字" spellcheck="false" autocomplete="off">
+<input class="field" id="query" type="text" maxlength="512" placeholder="输入名称中的文字" spellcheck="false" autocomplete="off">
+<label for="value">替换为</label><input class="field" id="value" type="text" maxlength="512" placeholder="留空则删除匹配文字" spellcheck="false" autocomplete="off">
 <div id="checks" class="line"><label><input type="checkbox" id="matchCase">区分大小写</label><label><input type="checkbox" id="whole">完整名称匹配</label></div>
 </div></section>
 <div class="line" id="previewHeader"><strong>改名预览</strong><span id="count"></span><button id="refresh" title="刷新预览" aria-label="刷新预览"><svg viewBox="0 0 16 16" height="14" width="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4h-4M14 7A6 6 0 1 0 13 11"/></svg></button></div>
@@ -220,7 +255,7 @@ function draw(){
  const total=snapshot.rows.length;
  if(!total){
   const prompt=snapshot.error||({selected:'在画布中选择图层',frames:'请选择画框或画框内的图层',pageFrames:'当前页没有顶层画框',page:'当前页没有图层'})[scope];
-  empty(prompt);note(mode==='name'?'点击插入规则，再点蓝色按钮取消。':'只替换图层名，保留文字内容。');return
+  empty(prompt);note(mode==='name'?'点击添加规则，再次点击即可取消。':'只替换图层名，保留文字内容。');return
  }
  $('count').textContent='共 '+total+' 项';
  try{
@@ -385,8 +420,6 @@ fill(initialRule());draw();send({op:'ready',night:dark.matches});
  #gby-resize.dragging span{display:block}
  body.parked #gby-resize,body:not(.docked).folded #gby-resize{display:none}
  @media(max-width:90px){#gby-resize{display:none}}
- @media(min-width:420px){#workspace{padding-inline:16px}#header{padding-left:16px;padding-right:12px}#footer{padding-inline:16px}}
- @media(min-width:620px){#workspace{padding-inline:22px}#header{padding-left:22px;padding-right:16px}#footer{padding-inline:22px}}@media(min-width:520px){#keywords{grid-template-columns:repeat(6,minmax(0,1fr))}}
  `;
  document.head.append(css);
  grip.id='gby-resize';grip.tabIndex=0;grip.setAttribute('role','separator');
